@@ -3,12 +3,12 @@ shader_type canvas_item;
 uniform vec3 color : source_color;
 
 void vertex() {
-	// Called for every vertex the material is visible on.
+    // Called for every vertex the material is visible on.
 }
 
 void fragment() {
-	// Called for every pixel the material is visible on.
-	COLOR.rgb = color;
+    // Called for every pixel the material is visible on.
+    COLOR.rgb = color;
 }
 
 //void light() {

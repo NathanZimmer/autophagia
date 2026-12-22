@@ -35,46 +35,46 @@ uniform ivec2 resolution = ivec2(854, 480);
 //}
 
 void vertex() {
-	//vec4 snapped_position = snap_to_position(PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0));
-	//POSITION = snapped_position;
+    //vec4 snapped_position = snap_to_position(PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0));
+    //POSITION = snapped_position;
 
-	vec4 clip_pos = PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
-	// pre screen space "Normalized Device Coordinates"
-	vec2 ndc = clip_pos.xy / clip_pos.w;
-	vec2 screen_pos = ((ndc * 0.5) + 0.5) * vec2(resolution);
-	screen_pos = floor(screen_pos + 0.5);
-	vec2 snapped_ndc = ((screen_pos / vec2(resolution)) - 0.5) * 2.0;
-	clip_pos.xy = snapped_ndc * clip_pos.w;
-	POSITION = clip_pos;
+    vec4 clip_pos = PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
+    // pre screen space "Normalized Device Coordinates"
+    vec2 ndc = clip_pos.xy / clip_pos.w;
+    vec2 screen_pos = ((ndc * 0.5) + 0.5) * vec2(resolution);
+    screen_pos = floor(screen_pos + 0.5);
+    vec2 snapped_ndc = ((screen_pos / vec2(resolution)) - 0.5) * 2.0;
+    clip_pos.xy = snapped_ndc * clip_pos.w;
+    POSITION = clip_pos;
 }
 
 void fragment() {
-	vec2 base_uv = UV;
-	vec2 base_uv2 = UV2;
+    vec2 base_uv = UV;
+    vec2 base_uv2 = UV2;
 
-	vec4 albedo_tex = texture(texture_albedo, base_uv);
-	ALBEDO = albedo.rgb * albedo_tex.rgb;
-	//ALBEDO *= 255.0;
-	//ALBEDO = floor(ALBEDO /= 8.0);
-	//ALBEDO /= 31.0;
-	//float steps = 32.0;
-	//vec3 quantized_color;
-	//quantized_color.r = floor(ALBEDO.r * steps) / (steps - 1.0);
-	//quantized_color.g = floor(ALBEDO.g * steps) / (steps - 1.0);
-	//quantized_color.b = floor(ALBEDO.b * steps) / (steps - 1.0);
-	//ALBEDO = quantized_color;
+    vec4 albedo_tex = texture(texture_albedo, base_uv);
+    ALBEDO = albedo.rgb * albedo_tex.rgb;
+    //ALBEDO *= 255.0;
+    //ALBEDO = floor(ALBEDO /= 8.0);
+    //ALBEDO /= 31.0;
+    //float steps = 32.0;
+    //vec3 quantized_color;
+    //quantized_color.r = floor(ALBEDO.r * steps) / (steps - 1.0);
+    //quantized_color.g = floor(ALBEDO.g * steps) / (steps - 1.0);
+    //quantized_color.b = floor(ALBEDO.b * steps) / (steps - 1.0);
+    //ALBEDO = quantized_color;
 
-	float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
-	METALLIC = metallic_tex * metallic;
-	SPECULAR = specular;
+    float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
+    METALLIC = metallic_tex * metallic;
+    SPECULAR = specular;
 
-	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
-	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
-	ROUGHNESS = roughness_tex * roughness;
+    vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
+    float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
+    ROUGHNESS = roughness_tex * roughness;
 
-	// Ambient Occlusion: Enabled
-	if (enable_ambient_occlusion) {
-		AO = dot(texture(texture_ambient_occlusion, base_uv2), ao_texture_channel);
-		AO_LIGHT_AFFECT = ao_light_affect;
-	}
+    // Ambient Occlusion: Enabled
+    if (enable_ambient_occlusion) {
+        AO = dot(texture(texture_ambient_occlusion, base_uv2), ao_texture_channel);
+        AO_LIGHT_AFFECT = ao_light_affect;
+    }
 }
