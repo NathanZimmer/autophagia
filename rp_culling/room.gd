@@ -34,11 +34,11 @@ func check_portals(camera: Camera3D, frustum: Array[Plane]) -> void:
         if next_frustum:
             if not connected_room.visible:
                 connected_room.show()
-                print("%s enter" % portal)
+                # print("%s enter" % portal)
             connected_room.check_portals(camera, next_frustum)
         elif connected_room.visible:
             connected_room.hide()
-            print("%s exit" % portal)
+            # print("%s exit" % portal)
     pass
 
 
@@ -59,25 +59,35 @@ static func _get_next_frustum(
     var max_x: float = -INF
     var min_y: float = INF
     var max_y: float = -INF
-    var distance: float = -INF
+    var distance: float = INF
     for corner in corners:
-        var local_corner := camera.to_local(corner)
-        if local_corner.x < min_x:
-            min_x = local_corner.x
-        if local_corner.x > max_x:
-            max_x = local_corner.x
-        if local_corner.y < min_y:
-            min_y = local_corner.y
-        if local_corner.y > max_y:
-            max_y = local_corner.y
-        if local_corner.z > distance:
-            distance = local_corner.z
+        # FIXME: we're getting the distance wrong here, needs to be distance from pixel to point,
+        # not camera center to point. It Might be easier to just transform into depth-projected
+        # frame and do this stuf manually instead of using "unproject_position" and "project_position"
+        var screen_space_corner := camera.unproject_position(corner)
+        var corner_distance: float = abs((camera.global_position - corner).length())
+        if screen_space_corner.x < min_x:
+            min_x = screen_space_corner.x
+        if screen_space_corner.x > max_x:
+            max_x = screen_space_corner.x
+        if screen_space_corner.y < min_y:
+            min_y = screen_space_corner.y
+        if screen_space_corner.y > max_y:
+            max_y = screen_space_corner.y
+        if corner_distance < distance:
+            distance = corner_distance
+    if distance < camera.near:
+        distance = camera.near
+    distance *= -1
 
     # Back to global space
-    var bottom_left := camera.to_global(Vector3(min_x, min_y, distance))
-    var top_left := camera.to_global(Vector3(min_x, max_y, distance))
-    var top_right := camera.to_global(Vector3(max_x, max_y, distance))
-    var bottom_right := camera.to_global(Vector3(max_x, min_y, distance))
+    var bottom_left := camera.project_position(Vector2(min_x, min_y), distance)
+    var top_left := camera.project_position(Vector2(min_x, max_y), distance)
+    var top_right := camera.project_position(Vector2(max_x, max_y), distance)
+    var bottom_right := camera.project_position(Vector2(max_x, min_y), distance)
+
+    _draw_debug_outline(corners, camera, Color.BLUE)
+    _draw_debug_outline([bottom_left, top_left, top_right, bottom_right], camera)
 
     # Don't recalculate near and far planes, as they stay the same. Other planes are calculated by
     # passing 3 points in clockwise order (places the normal pointing out)
@@ -111,36 +121,13 @@ static func _get_next_frustum(
         new_bottom,
     ]
 
-    # # Additional clip check after frustum check
-    # var ss_corners := _get_screen_space_box(portal.get_corners(), camera)
-    # var corners_min := ss_corners[0]
-    # var corners_max := ss_corners[1]
-    # if (
-    #     (clip_min.x > corners_min.x && clip_min.x > corners_max.x)
-    #     or (clip_max.x < corners_min.x && clip_max.x < corners_max.x)
-    #     or (clip_min.y > corners_min.y && clip_min.y > corners_max.y)
-    #     or (clip_max.y < corners_min.y && clip_max.y < corners_max.y)
-    # ):
-    #     return []
-    # return ss_corners
 
-## TODO
-# static func _get_screen_space_box(points: Array[Vector3], camera: Camera3D) -> Array[Vector2]:
-#     var resolution: Vector2i = camera.get_viewport().size
-#     var x_min: float = resolution.x
-#     var x_max: float = 0.0
-#     var y_min: float = resolution.y
-#     var y_max: float = 0.0
-#     for point in points:
-#         var unprojected := camera.unproject_position(point)
-#         if unprojected.x < x_min:
-#             x_min = unprojected.x
-#         if unprojected.x > x_max:
-#             x_max = unprojected.x
-#         if unprojected.y < y_min:
-#             y_min = unprojected.y
-#         if unprojected.y > y_max:
-#             y_max = unprojected.y
-#     return [
-#         Vector2(x_min, y_min), Vector2(x_max, y_max)
-#     ]
+static func _draw_debug_outline(corners: Array[Vector3], camera: Camera3D, color := Color.RED) -> void:
+    assert(corners.size() == 4)
+    var screen_space_corners := corners.map(
+        func(c: Vector3) -> Vector2: return camera.unproject_position(c)
+    )
+    Player.get_debug_control().queue_line(screen_space_corners[0], screen_space_corners[1], color, 1)
+    Player.get_debug_control().queue_line(screen_space_corners[1], screen_space_corners[2], color, 1)
+    Player.get_debug_control().queue_line(screen_space_corners[2], screen_space_corners[3], color, 1)
+    Player.get_debug_control().queue_line(screen_space_corners[3], screen_space_corners[0], color, 1)

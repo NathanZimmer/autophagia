@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://bnbt62ete8km4" path="res://inventory/journal.gd" id="8_rgyib"]
 [ext_resource type="Material" uid="uid://cl4wjoty18yvj" path="res://player/materials/dither.tres" id="8_wodsf"]
 [ext_resource type="Material" uid="uid://csfsfuk3hnof4" path="res://player/materials/scanlines.tres" id="9_32hag"]
+[ext_resource type="Script" uid="uid://b4qobayri85s5" path="res://player/debug_control.gd" id="12_yllr7"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_4juu5"]
 
@@ -55,6 +56,7 @@ script = ExtResource("1_y2fp8")
 [node name="PlayerBody" parent="." unique_id=222323715 node_paths=PackedStringArray("_camera") instance=ExtResource("2_yllr7")]
 unique_name_in_owner = true
 _camera = NodePath("../CanvasLayer/CameraSubViewportContainer/CameraSubViewport/PlayerCamera")
+_no_clip_on_start = true
 
 [node name="Journal" type="Node" parent="." unique_id=2042895822]
 unique_name_in_owner = true
@@ -113,6 +115,20 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
+[node name="DebugControl" type="Control" parent="CanvasLayer/CameraSubViewportContainer/CameraSubViewport" unique_id=1597332426]
+unique_name_in_owner = true
+process_mode = 3
+modulate = Color(1, 1, 1, 0.50980395)
+z_index = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("12_yllr7")
+
 [node name="Gui" parent="CanvasLayer" unique_id=64399052 node_paths=PackedStringArray("_journal", "_inventory", "_item_user") instance=ExtResource("5_boad6")]
 unique_name_in_owner = true
 mouse_filter = 2
@@ -149,7 +165,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
-[node name="vingette" type="TextureRect" parent="CanvasLayer" unique_id=214662888]
+[node name="Vingette" type="TextureRect" parent="CanvasLayer" unique_id=214662888]
 process_mode = 3
 modulate = Color(1, 1, 1, 0.50980395)
 z_index = 5

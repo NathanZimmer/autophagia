@@ -10,6 +10,7 @@ var _to_repace: Array[PlayerProxy]
 @onready var _journal: Journal = %Journal
 ## CanvasLayer that GUI and player camera subviewport are rendered to
 @onready var _canvas_layer: CanvasLayer = %CanvasLayer
+@onready var _debug_control: DebugControl = %DebugControl
 
 
 func _enter_tree() -> void:
@@ -76,3 +77,8 @@ func _retrieve_body() -> void:
 ## Get the Player's camera
 func get_camera() -> TrackedCamera:
     return _camera
+
+
+## TODO
+func get_debug_control() -> DebugControl:
+    return _debug_control
