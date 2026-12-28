@@ -59,32 +59,64 @@ static func _get_next_frustum(
     var max_x: float = -INF
     var min_y: float = INF
     var max_y: float = -INF
-    var distance: float = INF
+    var min_w: float = INF
+    # TODO: Replace clip projection + camera project/unproject calls with NDC projection
     for corner in corners:
-        # FIXME: we're getting the distance wrong here, needs to be distance from pixel to point,
-        # not camera center to point. It Might be easier to just transform into depth-projected
-        # frame and do this stuf manually instead of using "unproject_position" and "project_position"
-        var screen_space_corner := camera.unproject_position(corner)
-        var corner_distance: float = abs((camera.global_position - corner).length())
-        if screen_space_corner.x < min_x:
-            min_x = screen_space_corner.x
-        if screen_space_corner.x > max_x:
-            max_x = screen_space_corner.x
-        if screen_space_corner.y < min_y:
-            min_y = screen_space_corner.y
-        if screen_space_corner.y > max_y:
-            max_y = screen_space_corner.y
-        if corner_distance < distance:
-            distance = corner_distance
-    if distance < camera.near:
-        distance = camera.near
-    distance *= -1
+        var view_corner := camera.to_local(corner)
+        var clip_corner := camera.get_camera_projection() * Vector4(view_corner.x, view_corner.y, view_corner.z, 1.0)
+        if clip_corner.w < min_w:
+            min_w = clip_corner.w
+        # var ndc_corner := Vector3(
+        #     clip_corner.x / clip_corner.w,
+        #     clip_corner.y / clip_corner.w,
+        #     clip_corner.z / clip_corner.w,
+        # )
+        # if ndc_corner.x < min_x:
+        #     min_x = ndc_corner.x
+        # if ndc_corner.x > max_x:
+        #     max_x = ndc_corner.x
+        # if ndc_corner.y < min_y:
+        #     min_y = ndc_corner.y
+        # if ndc_corner.y > max_y:
+        #     max_y = ndc_corner.y
+        # if ndc_corner.z < min_z:
+        #     # In NDC, 0 is far and -1 is near
+        #     min_z = max(-1, ndc_corner.z)
+        # if clip_corner.w < w:
+        #     w = clip_corner.w
 
+        var ss_corner := camera.unproject_position(corner)
+        if ss_corner.x < min_x:
+            min_x = ss_corner.x
+        if ss_corner.x > max_x:
+            max_x = ss_corner.x
+        if ss_corner.y < min_y:
+            min_y = ss_corner.y
+        if ss_corner.y > max_y:
+            max_y = ss_corner.y
+    if min_w > camera.near:
+        min_w = camera.near
+
+    # print(min_w)
+    # print((camera.global_position - corners[0]).length())
     # Back to global space
-    var bottom_left := camera.project_position(Vector2(min_x, min_y), distance)
-    var top_left := camera.project_position(Vector2(min_x, max_y), distance)
-    var top_right := camera.project_position(Vector2(max_x, max_y), distance)
-    var bottom_right := camera.project_position(Vector2(max_x, min_y), distance)
+    # Screen space coords start at top left
+    var bottom_left := camera.project_position(Vector2(min_x, max_y), min_w)
+    var top_left := camera.project_position(Vector2(min_x, min_y), min_w)
+    var top_right := camera.project_position(Vector2(max_x, min_y), min_w)
+    var bottom_right := camera.project_position(Vector2(max_x, max_y), min_w)
+    # var temp_vec4 := camera.get_camera_projection() * Vector4(min_x, min_y, min_z, 1)
+    # var bottom_left := camera.to_global(Vector3(temp_vec4.x * w, temp_vec4.y * w, temp_vec4.z * w))
+    # temp_vec4 = camera.get_camera_projection() * Vector4(min_x, max_y, min_z, 1)
+    # var top_left := camera.to_global(Vector3(temp_vec4.x * w, temp_vec4.y * w, temp_vec4.z * w))
+    # temp_vec4 = camera.get_camera_projection() * Vector4(max_x, max_y, min_z, 1)
+    # var top_right := camera.to_global(Vector3(temp_vec4.x * w, temp_vec4.y * w, temp_vec4.z * w))
+    # temp_vec4 = camera.get_camera_projection() * Vector4(max_x, min_y, min_z, 1)
+    # var bottom_right := camera.to_global(Vector3(temp_vec4.x * w, temp_vec4.y * w, temp_vec4.z * w))
+    # var bottom_left := camera.project_position(Vector2(min_x, min_y), distance)
+    # var top_left := camera.project_position(Vector2(min_x, max_y), distance)
+    # var top_right := camera.project_position(Vector2(max_x, max_y), distance)
+    # var bottom_right := camera.project_position(Vector2(max_x, min_y), distance)
 
     _draw_debug_outline(corners, camera, Color.BLUE)
     _draw_debug_outline([bottom_left, top_left, top_right, bottom_right], camera)
