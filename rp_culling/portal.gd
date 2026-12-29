@@ -65,10 +65,10 @@ func _ready() -> void:
     # _aabb = AABB(global_position - (_size * 0.5), _size)
     var half_size :=  Vector3(_size.x / 2, _size.y / 2, 0)
     _corners = [
-        to_global(half_size * Vector3(-1, -1, 0)),
-        to_global(half_size * Vector3(-1, 1, 0)),
-        to_global(half_size),
         to_global(half_size * Vector3(1, -1, 0)),
+        to_global(half_size),
+        to_global(half_size * Vector3(-1, 1, 0)),
+        to_global(half_size * Vector3(-1, -1, 0)),
     ]
     _trigger = _create_threshold_trigger(_size)
     add_child(_trigger)
@@ -99,7 +99,7 @@ func get_connected_room() -> Room:
     return _connected_room
 
 
-## Get portal global corners (with negative z forward) in the order: bottom left,
-## top left, top right, bottom right
+## Get portal global corners (with negative z forward) in the order: bottom left (0),
+## top left (1), top right (2), bottom right (3)
 func get_corners() -> Array[Vector3]:
     return _corners
