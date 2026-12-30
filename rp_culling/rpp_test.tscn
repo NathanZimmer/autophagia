@@ -20,7 +20,7 @@ albedo_color = Color(1, 0, 1, 0.14509805)
 
 [sub_resource type="BoxMesh" id="BoxMesh_wrqe2"]
 material = SubResource("StandardMaterial3D_weimx")
-size = Vector3(5, 3, 0.5)
+size = Vector3(5, 3, 0)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6q1na"]
 albedo_color = Color(0, 0.26666668, 0, 1)
@@ -38,7 +38,7 @@ size = Vector2(10, 5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_yogv5"]
 material = SubResource("StandardMaterial3D_weimx")
-size = Vector3(2.5, 3, 0.5)
+size = Vector3(2.5, 3, 0)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yogv5"]
 albedo_color = Color(0.5372549, 0.14901961, 0.52156866, 1)

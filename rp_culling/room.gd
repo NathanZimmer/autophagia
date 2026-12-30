@@ -46,35 +46,50 @@ static func _get_next_frustum(
 ) -> Array[Plane]:
     assert(frustum.size() == 6)
 
-    var corners := portal.get_corners().duplicate()
-    # Dictionary[Plane, Array[int]]. Maps corner indices that are outside each plane
-    var points_by_plane: Dictionary[Plane, Array] = {}
+    var corners: Array[Vector3] = portal.get_corners().duplicate()
     for plane in frustum:
-        var points_over_plane := range(4).filter(
-            func(j: int) -> bool: return plane.is_point_over(corners[j])
-        )
-        # If all points fall outside a plane, the object is not in the frustum
-        if points_over_plane.size() == 4:
+        # If all points fall outside one of the planes, the object is not in the frustum
+        if range(4).all(func(i: int) -> bool: return plane.is_point_over(corners[i])):
             return []
-        points_by_plane[plane] = points_over_plane
 
-    points_by_plane.erase(frustum[0])  # Remove near
-    points_by_plane.erase(frustum[1])  # Remove far
-    for plane in points_by_plane:
-        var points_over_plane := points_by_plane[plane]
-        for i: int in points_over_plane:
-            # Adjacent points on the inside of this plane
-            var adj_points := [wrap(i + 1, 0, 4), wrap(i - 1, 0, 4)].filter(
-                func(j: int) -> bool: return j not in points_over_plane
+    for plane in frustum.slice(2) as Array[Plane]:
+        var i := 0
+        var size := corners.size()
+        while i < size:
+            if not plane.is_point_over(corners[i]):
+                i += 1
+                continue
+
+            var new_left_point: Variant = plane.intersects_segment(
+                corners[i], corners[wrap(i - 1, 0, corners.size())]
             )
-            if not adj_points:
-                corners[i] = plane.project(corners[i])
-            else:
-                var new_corner: Variant = plane.intersects_segment(corners[i], corners[adj_points[0]])
-                if not new_corner:
-                    print("Uh oh.")
-                    continue
-                corners[i] = new_corner
+            var new_right_point: Variant = plane.intersects_segment(
+                corners[i], corners[wrap(i + 1, 0, corners.size())]
+            )
+
+            var new_points: Array[Vector3] = []
+            if new_left_point:
+                new_points.append(new_left_point)
+            if new_right_point:
+                new_points.append(new_right_point)
+
+            if new_points.size() == 0:
+                corners.remove_at(i)
+            if new_points.size() >= 1:
+                corners[i] = new_points[0]
+                i += 1
+            if new_points.size() == 2:
+                corners.insert(i, new_points[1])
+                i += 1
+
+            size = corners.size()
+
+    # FIXME: When a portal leaves the frustum while having no corners on the screen,
+    # the first frustum check passes but the second fails, leaving us with empty corners.
+    # (Note that it persists for as long as the portal is off screen, meaning that it ALWAYS
+    # passes the initial frustum check, even if it is nowhere near the frustum)
+    if corners.size() == 0:
+        breakpoint
 
     # Get dims in camera's basis
     var min_x: float = INF
@@ -121,31 +136,9 @@ static func _get_next_frustum(
     var top_right: Vector3 = ndc_to_global.call(max_x, max_y, min_z, min_w)
     var bottom_right: Vector3 = ndc_to_global.call(max_x, min_y, min_z, min_w)
 
-    _draw_debug_outline(corners, camera, Color.BLUE)
+    # _draw_debug_outline(corners, camera, Color.BLUE)
     _draw_debug_outline([bottom_left, top_left, top_right, bottom_right], camera)
 
-    # Don't recalculate near and far planes, as they stay the same. Other planes are calculated by
-    # passing 3 points in clockwise order (places the normal pointing out)
-    # var new_left := (
-    #     frustum[2]
-    #     if frustum[2].is_point_over(top_left)
-    #     else Plane(top_left, camera.global_position, bottom_left)
-    # )
-    # var new_top := (
-    #     frustum[3]
-    #     if frustum[3].is_point_over(top_right)
-    #     else Plane(top_right, camera.global_position, top_left)
-    # )
-    # var new_right := (
-    #     frustum[4]
-    #     if frustum[4].is_point_over(bottom_right)
-    #     else Plane(bottom_right, camera.global_position, top_right)
-    # )
-    # var new_bottom := (
-    #     frustum[5]
-    #     if frustum[5].is_point_over(bottom_left)
-    #     else Plane(bottom_left, camera.global_position, bottom_right)
-    # )
     var new_left := Plane(top_left, camera.global_position, bottom_left)
     var new_top := Plane(top_right, camera.global_position, top_left)
     var new_right := Plane(bottom_right, camera.global_position, top_right)
@@ -162,11 +155,10 @@ static func _get_next_frustum(
 
 
 static func _draw_debug_outline(corners: Array[Vector3], camera: Camera3D, color := Color.RED) -> void:
-    assert(corners.size() == 4)
     var screen_space_corners := corners.map(
         func(c: Vector3) -> Vector2: return camera.unproject_position(c)
     )
-    Player.get_debug_control().queue_line(screen_space_corners[0], screen_space_corners[1], color, 1)
-    Player.get_debug_control().queue_line(screen_space_corners[1], screen_space_corners[2], color, 1)
-    Player.get_debug_control().queue_line(screen_space_corners[2], screen_space_corners[3], color, 1)
-    Player.get_debug_control().queue_line(screen_space_corners[3], screen_space_corners[0], color, 1)
+    for i in range(screen_space_corners.size()):
+        Player.get_debug_control().queue_line(
+            screen_space_corners[i], screen_space_corners[wrap(i + 1, 0, screen_space_corners.size())], color, 2
+        )
