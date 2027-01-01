@@ -47,18 +47,20 @@ static func _get_next_frustum(
     assert(frustum.size() == 6)
 
     var corners: Array[Vector3] = portal.get_corners().duplicate()
-    for plane in frustum:
-        # If all points fall outside one of the planes, the object is not in the frustum
-        if range(4).all(func(i: int) -> bool: return plane.is_point_over(corners[i])):
-            return []
 
-    for plane in frustum.slice(2) as Array[Plane]:
+    for plane in frustum:
         var i := 0
         var size := corners.size()
+        var num_over_plane := 0
         while i < size:
             if not plane.is_point_over(corners[i]):
                 i += 1
                 continue
+
+            num_over_plane += 1
+            # If all points are outside a plane, object is not in the frustum
+            if num_over_plane == size:
+                return []
 
             var new_left_point: Variant = plane.intersects_segment(
                 corners[i], corners[wrap(i - 1, 0, corners.size())]
@@ -84,12 +86,8 @@ static func _get_next_frustum(
 
             size = corners.size()
 
-    # FIXME: When a portal leaves the frustum while having no corners on the screen,
-    # the first frustum check passes but the second fails, leaving us with empty corners.
-    # (Note that it persists for as long as the portal is off screen, meaning that it ALWAYS
-    # passes the initial frustum check, even if it is nowhere near the frustum)
     if corners.size() == 0:
-        breakpoint
+        return []
 
     # Get dims in camera's basis
     var min_x: float = INF
@@ -136,8 +134,8 @@ static func _get_next_frustum(
     var top_right: Vector3 = ndc_to_global.call(max_x, max_y, min_z, min_w)
     var bottom_right: Vector3 = ndc_to_global.call(max_x, min_y, min_z, min_w)
 
-    # _draw_debug_outline(corners, camera, Color.BLUE)
-    _draw_debug_outline([bottom_left, top_left, top_right, bottom_right], camera)
+    # _draw_debug_outline(corners, camera, Color.GREEN)
+    # _draw_debug_outline([bottom_left, top_left, top_right, bottom_right], camera)
 
     var new_left := Plane(top_left, camera.global_position, bottom_left)
     var new_top := Plane(top_right, camera.global_position, top_left)
