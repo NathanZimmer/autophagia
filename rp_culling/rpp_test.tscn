@@ -86,15 +86,15 @@ mesh = SubResource("PlaneMesh_vddah")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room2/MeshInstance3D/StaticBody3D" unique_id=1540311247]
 shape = SubResource("ConvexPolygonShape3D_6vdr0")
 
-[node name="Portal" type="Node3D" parent="Room2/MeshInstance3D" unique_id=721496837 node_paths=PackedStringArray("_connected_room")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4999998, 1.5, 2.5)
+[node name="Portal" type="Node3D" parent="Room2" unique_id=721496837 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5000002, 1.5, 2.5)
 script = ExtResource("2_yogv5")
-_connected_room = NodePath("../../../Room3")
+_connected_room = NodePath("../../Room3")
 _size = Vector3(5, 3, 0.5)
 _groups = Array[StringName]([&"player"])
 metadata/_custom_type_script = "uid://76qkomp1is87"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room2/MeshInstance3D/Portal" unique_id=139035416]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room2/Portal" unique_id=139035416]
 mesh = SubResource("BoxMesh_wrqe2")
 
 [node name="Room3" type="Node3D" parent="." unique_id=1897777965]
@@ -111,7 +111,7 @@ mesh = SubResource("PlaneMesh_wrqe2")
 shape = SubResource("ConvexPolygonShape3D_6vdr0")
 
 [node name="Portal" type="Node3D" parent="Room3" unique_id=891060076 node_paths=PackedStringArray("_connected_room")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.4999995, 1.5, 2.5)
+transform = Transform3D(1, 0, 1.7484554e-07, 0, 1, 0, -1.7484554e-07, 0, 1, -3.5000005, 1.5, 2.5)
 script = ExtResource("2_yogv5")
 _connected_room = NodePath("../../Room4")
 _size = Vector3(2.5, 3, 0.5)
@@ -134,10 +134,487 @@ mesh = SubResource("PlaneMesh_yogv5")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room4/MeshInstance3D/StaticBody3D" unique_id=1339353292]
 shape = SubResource("ConvexPolygonShape3D_6vdr0")
 
+[node name="Portal" type="Node3D" parent="Room4" unique_id=13834277 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(1, 0, 1.7484554e-07, 0, 1, 0, -1.7484554e-07, 0, 1, -3.5000002, 1.5, 2.5)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room5")
+_size = Vector3(2.5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room4/Portal" unique_id=1581389931]
+mesh = SubResource("BoxMesh_yogv5")
+
+[node name="Room5" type="Node3D" parent="." unique_id=842526269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room5" unique_id=2033734085]
+mesh = SubResource("PlaneMesh_6q1na")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room5/MeshInstance3D" unique_id=737919749]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room5/MeshInstance3D/StaticBody3D" unique_id=416831277]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room5" unique_id=2024002158 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.5, 1.5, -2.5000002)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room6")
+_size = Vector3(5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room5/Portal" unique_id=778279777]
+mesh = SubResource("BoxMesh_wrqe2")
+
+[node name="Room6" type="Node3D" parent="." unique_id=597638570]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.371139e-07, 0, -25)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room6" unique_id=722154392]
+mesh = SubResource("PlaneMesh_vddah")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room6/MeshInstance3D" unique_id=2117757941]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room6/MeshInstance3D/StaticBody3D" unique_id=1281646397]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room6" unique_id=368047788 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5000002, 1.5, 2.5)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room7")
+_size = Vector3(5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room6/Portal" unique_id=1414420264]
+mesh = SubResource("BoxMesh_wrqe2")
+
+[node name="Room7" type="Node3D" parent="." unique_id=1869748243]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.742278e-07, 0, -30)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room7" unique_id=2131679713]
+mesh = SubResource("PlaneMesh_wrqe2")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room7/MeshInstance3D" unique_id=1326449405]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room7/MeshInstance3D/StaticBody3D" unique_id=163203787]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room7" unique_id=1140806718 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -3.5000005, 1.5, 2.5)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room8")
+_size = Vector3(2.5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room7/Portal" unique_id=1113924367]
+mesh = SubResource("BoxMesh_yogv5")
+
+[node name="Room8" type="Node3D" parent="." unique_id=765512655]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.742278e-07, 0, -35)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room8" unique_id=394869109]
+mesh = SubResource("PlaneMesh_yogv5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room8/MeshInstance3D" unique_id=1235812815]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room8/MeshInstance3D/StaticBody3D" unique_id=2103526162]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room8" unique_id=1866927961 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -3.5000005, 1.5, 2.5)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room9")
+_size = Vector3(2.5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room8/Portal" unique_id=1811310133]
+mesh = SubResource("BoxMesh_yogv5")
+
+[node name="Room9" type="Node3D" parent="." unique_id=1776272342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room9" unique_id=773319851]
+mesh = SubResource("PlaneMesh_6q1na")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room9/MeshInstance3D" unique_id=1074558236]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room9/MeshInstance3D/StaticBody3D" unique_id=681628516]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room9" unique_id=907629271 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.5, 1.5, -2.5000002)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room10")
+_size = Vector3(5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room9/Portal" unique_id=90799965]
+mesh = SubResource("BoxMesh_wrqe2")
+
+[node name="Room10" type="Node3D" parent="." unique_id=134062264]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.371139e-07, 0, -45)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room10" unique_id=720395614]
+mesh = SubResource("PlaneMesh_vddah")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room10/MeshInstance3D" unique_id=1316446048]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room10/MeshInstance3D/StaticBody3D" unique_id=1408251028]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room10" unique_id=1064316282 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.5, 2.5)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room11")
+_size = Vector3(5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room10/Portal" unique_id=1759849104]
+mesh = SubResource("BoxMesh_wrqe2")
+
+[node name="Room11" type="Node3D" parent="." unique_id=1150475529]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.742278e-07, 0, -50)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room11" unique_id=1656593539]
+mesh = SubResource("PlaneMesh_wrqe2")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room11/MeshInstance3D" unique_id=437105091]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room11/MeshInstance3D/StaticBody3D" unique_id=1088597060]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room11" unique_id=174242875 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -3.5000005, 1.5, 2.5)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room12")
+_size = Vector3(2.5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room11/Portal" unique_id=211143396]
+mesh = SubResource("BoxMesh_yogv5")
+
+[node name="Room12" type="Node3D" parent="." unique_id=1292611421]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.742278e-07, 0, -55)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room12" unique_id=1719038206]
+mesh = SubResource("PlaneMesh_yogv5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room12/MeshInstance3D" unique_id=1883563827]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room12/MeshInstance3D/StaticBody3D" unique_id=1444298162]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room12" unique_id=367951879 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -3.5000005, 1.5, 2.5)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room13")
+_size = Vector3(2.5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room12/Portal" unique_id=464013161]
+mesh = SubResource("BoxMesh_yogv5")
+
+[node name="Room13" type="Node3D" parent="." unique_id=1335266132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -60)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room13" unique_id=1011628400]
+mesh = SubResource("PlaneMesh_6q1na")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room13/MeshInstance3D" unique_id=1721726419]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room13/MeshInstance3D/StaticBody3D" unique_id=765065380]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room13" unique_id=44530825 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.5, 1.5, -2.5000002)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room14")
+_size = Vector3(5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room13/Portal" unique_id=842037533]
+mesh = SubResource("BoxMesh_wrqe2")
+
+[node name="Room14" type="Node3D" parent="." unique_id=1346938499]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.371139e-07, 0, -65)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room14" unique_id=2118184818]
+mesh = SubResource("PlaneMesh_vddah")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room14/MeshInstance3D" unique_id=1693097186]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room14/MeshInstance3D/StaticBody3D" unique_id=1201330397]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room14" unique_id=949001378 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5000002, 1.5, 2.5)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room15")
+_size = Vector3(5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room14/Portal" unique_id=1881800017]
+mesh = SubResource("BoxMesh_wrqe2")
+
+[node name="Room15" type="Node3D" parent="." unique_id=1742055495]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.742278e-07, 0, -70)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room15" unique_id=1051814596]
+mesh = SubResource("PlaneMesh_wrqe2")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room15/MeshInstance3D" unique_id=1760795181]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room15/MeshInstance3D/StaticBody3D" unique_id=2024402956]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room15" unique_id=220055372 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -3.5000005, 1.5, 2.5)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room16")
+_size = Vector3(2.5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room15/Portal" unique_id=576598301]
+mesh = SubResource("BoxMesh_yogv5")
+
+[node name="Room16" type="Node3D" parent="." unique_id=814354429]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.742278e-07, 0, -75)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room16" unique_id=1398358401]
+mesh = SubResource("PlaneMesh_yogv5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room16/MeshInstance3D" unique_id=1762900692]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room16/MeshInstance3D/StaticBody3D" unique_id=285325831]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room16" unique_id=603658710 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -3.5000005, 1.5, 2.5)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room17")
+_size = Vector3(2.5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room16/Portal" unique_id=298480726]
+mesh = SubResource("BoxMesh_yogv5")
+
+[node name="Room17" type="Node3D" parent="." unique_id=63180867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -80)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room17" unique_id=1938561337]
+mesh = SubResource("PlaneMesh_6q1na")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room17/MeshInstance3D" unique_id=486159320]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room17/MeshInstance3D/StaticBody3D" unique_id=1364445769]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room17" unique_id=237697119 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.5, 1.5, -2.5000002)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room18")
+_size = Vector3(5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room17/Portal" unique_id=577410977]
+mesh = SubResource("BoxMesh_wrqe2")
+
+[node name="Room18" type="Node3D" parent="." unique_id=2058296147]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.371139e-07, 0, -85)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room18" unique_id=949306762]
+mesh = SubResource("PlaneMesh_vddah")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room18/MeshInstance3D" unique_id=1892200489]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room18/MeshInstance3D/StaticBody3D" unique_id=1550734655]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room18" unique_id=678126243 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.5, 2.5)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room19")
+_size = Vector3(5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room18/Portal" unique_id=1087489852]
+mesh = SubResource("BoxMesh_wrqe2")
+
+[node name="Room19" type="Node3D" parent="." unique_id=1961366628]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.742278e-07, 0, -90)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room19" unique_id=1432799745]
+mesh = SubResource("PlaneMesh_wrqe2")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room19/MeshInstance3D" unique_id=145534204]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room19/MeshInstance3D/StaticBody3D" unique_id=1296487137]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room19" unique_id=760044846 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -3.5000005, 1.5, 2.5)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room20")
+_size = Vector3(2.5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room19/Portal" unique_id=731005969]
+mesh = SubResource("BoxMesh_yogv5")
+
+[node name="Room20" type="Node3D" parent="." unique_id=2034546903]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.742278e-07, 0, -95)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room20" unique_id=561856199]
+mesh = SubResource("PlaneMesh_yogv5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room20/MeshInstance3D" unique_id=1768519196]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room20/MeshInstance3D/StaticBody3D" unique_id=986421644]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room20" unique_id=307230307 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -3.5000005, 1.5, 2.5)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room21")
+_size = Vector3(2.5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room20/Portal" unique_id=982533753]
+mesh = SubResource("BoxMesh_yogv5")
+
+[node name="Room21" type="Node3D" parent="." unique_id=2126184234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room21" unique_id=206551245]
+mesh = SubResource("PlaneMesh_6q1na")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room21/MeshInstance3D" unique_id=1404424552]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room21/MeshInstance3D/StaticBody3D" unique_id=146490827]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room21" unique_id=1040083648 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.5, 1.5, -2.5000002)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room22")
+_size = Vector3(5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room21/Portal" unique_id=949047732]
+mesh = SubResource("BoxMesh_wrqe2")
+
+[node name="Room22" type="Node3D" parent="." unique_id=1423371081]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -105)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room22" unique_id=174045954]
+mesh = SubResource("PlaneMesh_vddah")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room22/MeshInstance3D" unique_id=1560276235]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room22/MeshInstance3D/StaticBody3D" unique_id=2020138658]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room22" unique_id=936836641 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5000002, 1.5, 2.5)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room23")
+_size = Vector3(5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room22/Portal" unique_id=1512043894]
+mesh = SubResource("BoxMesh_wrqe2")
+
+[node name="Room23" type="Node3D" parent="." unique_id=622762064]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -110)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room23" unique_id=146735216]
+mesh = SubResource("PlaneMesh_wrqe2")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room23/MeshInstance3D" unique_id=828216787]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room23/MeshInstance3D/StaticBody3D" unique_id=594749827]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
+[node name="Portal" type="Node3D" parent="Room23" unique_id=287841397 node_paths=PackedStringArray("_connected_room")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -3.5000005, 1.5, 2.5)
+script = ExtResource("2_yogv5")
+_connected_room = NodePath("../../Room24")
+_size = Vector3(2.5, 3, 0.5)
+_groups = Array[StringName]([&"player"])
+metadata/_custom_type_script = "uid://76qkomp1is87"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room23/Portal" unique_id=664457090]
+mesh = SubResource("BoxMesh_yogv5")
+
+[node name="Room24" type="Node3D" parent="." unique_id=1229820520]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -115)
+script = ExtResource("1_wrqe2")
+metadata/_custom_type_script = "uid://utuvyt5ygm5t"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room24" unique_id=344326448]
+mesh = SubResource("PlaneMesh_yogv5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room24/MeshInstance3D" unique_id=1644721829]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room24/MeshInstance3D/StaticBody3D" unique_id=1658774558]
+shape = SubResource("ConvexPolygonShape3D_6vdr0")
+
 [node name="PlayerProxy" type="Node3D" parent="." unique_id=943070628]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 3.5)
 script = ExtResource("3_340n2")
 metadata/_custom_type_script = "uid://87305unriadp"
-
-[node name="Node3D" type="Node3D" parent="." unique_id=375774129]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)

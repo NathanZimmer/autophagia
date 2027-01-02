@@ -23,21 +23,36 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
     if _active:
         var player_camera := Player.get_camera()
-        check_portals(player_camera, player_camera.get_frustum())
+        var visiblity_map := check_portals(player_camera, player_camera.get_frustum())
+        for room: Room in visiblity_map.keys():
+            room.visible = visiblity_map[room]
 
 
 ## TODO
-func check_portals(camera: Camera3D, frustum: Array[Plane]) -> void:
+func check_portals(camera: Camera3D, frustum: Array[Plane]) -> Dictionary[Room, bool]:
+    var visiblity_map: Dictionary[Room, bool] = {self: true}
     for portal in _portals:
         var connected_room := portal.get_connected_room()
         var next_frustum := _get_next_frustum(portal, camera, frustum)
         if next_frustum:
-            if not connected_room.visible:
-                connected_room.show()
-            connected_room.check_portals(camera, next_frustum)
-        elif connected_room.visible:
-            connected_room.hide()
-    pass
+            visiblity_map.merge(connected_room.check_portals(camera, next_frustum), true)
+        else:
+            visiblity_map.merge(connected_room.get_rooms_to_hide(), false)
+    return visiblity_map
+
+
+## TODO
+func get_rooms_to_hide() -> Dictionary[Room, bool]:
+    var rooms_to_hide: Dictionary[Room, bool] = {self: false}
+    if not visible:
+        return rooms_to_hide
+    for portal in _portals:
+        var connected_room := portal.get_connected_room()
+        if not connected_room.visible:
+            continue
+        if connected_room not in rooms_to_hide:
+            rooms_to_hide.merge(connected_room.get_rooms_to_hide())
+    return rooms_to_hide
 
 
 ## TODO
@@ -46,8 +61,10 @@ static func _get_next_frustum(
 ) -> Array[Plane]:
     assert(frustum.size() == 6)
 
-    var corners: Array[Vector3] = portal.get_corners().duplicate()
+    if (portal.global_basis.z * portal._entry_direction).dot(camera.global_position - portal.global_position) < 0:
+        return []
 
+    var corners: Array[Vector3] = portal.get_corners().duplicate()
     for plane in frustum:
         var i := 0
         var size := corners.size()
@@ -134,21 +151,16 @@ static func _get_next_frustum(
     var top_right: Vector3 = ndc_to_global.call(max_x, max_y, min_z, min_w)
     var bottom_right: Vector3 = ndc_to_global.call(max_x, min_y, min_z, min_w)
 
-    # _draw_debug_outline(corners, camera, Color.GREEN)
-    # _draw_debug_outline([bottom_left, top_left, top_right, bottom_right], camera)
-
-    var new_left := Plane(top_left, camera.global_position, bottom_left)
-    var new_top := Plane(top_right, camera.global_position, top_left)
-    var new_right := Plane(bottom_right, camera.global_position, top_right)
-    var new_bottom := Plane(bottom_left, camera.global_position, bottom_right)
+    _draw_debug_outline(corners, camera, Color.GREEN)
+    _draw_debug_outline([bottom_left, top_left, top_right, bottom_right], camera)
 
     return [
         frustum[0],  # Near
         frustum[1],  # Far
-        new_left,
-        new_top,
-        new_right,
-        new_bottom,
+        Plane(top_left, camera.global_position, bottom_left),  # Left
+        Plane(top_right, camera.global_position, top_left),  # Top
+        Plane(bottom_right, camera.global_position, top_right),  # Right
+        Plane(bottom_left, camera.global_position, bottom_right)  # Bottom
     ]
 
 
@@ -158,5 +170,5 @@ static func _draw_debug_outline(corners: Array[Vector3], camera: Camera3D, color
     )
     for i in range(screen_space_corners.size()):
         Player.get_debug_control().queue_line(
-            screen_space_corners[i], screen_space_corners[wrap(i + 1, 0, screen_space_corners.size())], color, 2
+            screen_space_corners[i], screen_space_corners[wrap(i + 1, 0, screen_space_corners.size())], color, 1.5
         )
